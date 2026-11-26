@@ -1,0 +1,6 @@
+node_modules/
+dist/
+stress/.store/
+stress/results/
+stress/docker-results/
+*.log

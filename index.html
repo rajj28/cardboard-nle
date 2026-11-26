@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardboard NLE · engine prototype</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">cardboard<span>/ nle engine</span></div>
+      <div id="chips" class="chips"></div>
+    </header>
+    <main class="layout">
+      <section class="stage">
+        <div class="viewer" id="viewer">
+          <canvas id="view" width="1280" height="720"></canvas>
+          <div id="drop" class="drop">Drop video files here, or pick a preset</div>
+        </div>
+        <div class="transport">
+          <button id="play" class="btn primary" disabled>Play</button>
+          <span id="tc" class="tc">00:00:00:00</span>
+          <span id="fps" class="muted"></span>
+        </div>
+        <canvas id="timeline" class="timeline"></canvas>
+      </section>
+      <aside class="panel">
+        <h2>Timeline</h2>
+        <div id="presets" class="presets"><span class="muted">Loading test media…</span></div>
+        <label class="toggle"><input type="checkbox" id="proxies" disabled /> Preview from proxies</label>
+        <button id="build-proxies" class="btn" disabled>Build 540p proxies</button>
+        <h2>Export</h2>
+        <div class="row">
+          <label>Workers
+            <select id="parallel">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select>
+          </label>
+          <button id="export" class="btn" disabled>Export MP4</button>
+        </div>
+        <progress id="export-progress" max="100" value="0"></progress>
+        <div id="export-status" class="muted"></div>
+        <h2>Engine</h2>
+        <dl id="stats" class="stats"></dl>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

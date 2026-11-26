@@ -1,0 +1,27 @@
+{
+  "name": "cardboard-nle",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser NLE engine prototype (WebCodecs + WebGPU) with an end-to-end stress harness",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p stress/tsconfig.json",
+    "media": "tsx stress/media.ts",
+    "stress": "tsx stress/run.ts",
+    "stress:quick": "tsx stress/run.ts --quick",
+    "cloud:notebook": "tsx cloud/make-notebook.ts"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
